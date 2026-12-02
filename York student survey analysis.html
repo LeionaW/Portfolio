@@ -1,0 +1,188 @@
+export default function YorkStudentSurveyAnalysis() {
+  const significantResults = [
+    {
+      title: "Do York Students Sleep Less Than the Recommended 7 Hours?",
+      stats: [
+        "Sample Size: 29 students",
+        "Average Sleep: 5.95 hours",
+        "Recommended Amount: 7.00 hours",
+        "Difference: -1.05 hours",
+        "P-Value: < .001",
+      ],
+      conclusion:
+        "York College students slept significantly less than the recommended seven hours per night. The average student reported only 5.95 hours of sleep, indicating that insufficient sleep may be a common issue among students.",
+    },
+    {
+      title:
+        "Do Students Who Work Rate Their Mental Health Differently from Students Who Don't?",
+      stats: [
+        "Working Students Mean Rating: 5.20",
+        "Non-Working Students Mean Rating: 7.00",
+        "Difference: -1.80",
+        "P-Value: 0.020",
+      ],
+      conclusion:
+        "Working students reported significantly lower mental health ratings than non-working students. On average, working students rated their mental health 1.8 points lower on a 0–10 scale.",
+    },
+    {
+      title: "Do Students Who Work Sleep Less Than Students Who Don't?",
+      stats: [
+        "Working Students Mean Sleep: 5.47 hours",
+        "Non-Working Students Mean Sleep: 6.46 hours",
+        "Difference: -1.00 hour",
+        "P-Value: 0.018",
+      ],
+      conclusion:
+        "Working students slept significantly less than students who did not work. The average difference was approximately one hour of sleep per night.",
+    },
+  ];
+
+  const nonSignificantResults = [
+    {
+      title: "Are Working Students More Affected by Their Financial Situation?",
+      stats: [
+        "Working Students Mean: 6.60",
+        "Non-Working Students Mean: 5.29",
+        "Difference: +1.31",
+        "P-Value: 0.312",
+      ],
+      conclusion:
+        "Working students reported greater financial impact than non-working students, but the difference was not statistically significant.",
+    },
+    {
+      title: "Do Students Who Work Spend Less Time on Coursework?",
+      stats: [
+        "Working Students Mean Coursework Hours: 16.17",
+        "Non-Working Students Mean Coursework Hours: 17.89",
+        "Difference: -1.73 hours",
+        "P-Value: 0.805",
+      ],
+      conclusion:
+        "There was no statistically significant difference in coursework hours between working and non-working students.",
+    },
+    {
+      title: "Are Working Students Older Than Non-Working Students?",
+      stats: [
+        "Working Students Mean Age: 24.71 years",
+        "Non-Working Students Mean Age: 27.14 years",
+        "Difference: -2.43 years",
+        "P-Value: 0.540",
+      ],
+      conclusion:
+        "Age was not significantly different between working and non-working students.",
+    },
+    {
+      title:
+        "Are Students Who Exercise More or Less Affected by Their Financial Situation?",
+      stats: [
+        "Exercise 5+ Days Mean: 4.92",
+        "Exercise Less Than 5 Days Mean: 6.71",
+        "Difference: -1.79",
+        "P-Value: 0.172",
+      ],
+      conclusion:
+        "Students who exercised more frequently reported lower financial impact, but the difference was not statistically significant.",
+    },
+    {
+      title:
+        "Do Students Who Exercise Spend More or Less Time on Coursework?",
+      stats: [
+        "Exercise 5+ Days Mean Coursework Hours: 12.33",
+        "Exercise Less Than 5 Days Mean Coursework Hours: 20.29",
+        "Difference: -7.96 hours",
+        "P-Value: 0.257",
+      ],
+      conclusion:
+        "Exercise frequency was not significantly associated with the amount of time students spent on coursework.",
+    },
+    {
+      title: "Do Students Who Exercise Rate Their Mental Health Higher?",
+      stats: [
+        "Exercise 5+ Days Mean Rating: 6.00",
+        "Exercise Less Than 5 Days Mean Rating: 6.12",
+        "Difference: -0.12",
+        "P-Value: 0.887",
+      ],
+      conclusion:
+        "Mental health ratings did not differ significantly between students who exercised frequently and those who exercised less often.",
+    },
+    {
+      title: "Do Students Who Exercise Sleep More?",
+      stats: [
+        "Exercise 5+ Days Mean Sleep: 6.00 hours",
+        "Exercise Less Than 5 Days Mean Sleep: 5.91 hours",
+        "Difference: +0.09 hours",
+        "P-Value: 0.844",
+      ],
+      conclusion:
+        "Exercise frequency was not significantly associated with sleep duration among students in this sample.",
+    },
+  ];
+
+  return (
+    <main className="max-w-6xl mx-auto px-6 py-12">
+      <div className="text-center mb-12">
+        <h1 className="text-5xl font-bold text-slate-900 mb-4">
+          York Student Survey Analysis
+        </h1>
+
+        <p className="text-lg text-slate-600 max-w-3xl mx-auto">
+          A biostatistical analysis of survey data collected from York College
+          students examining relationships among sleep, employment, exercise,
+          financial stress, coursework, age, and mental health.
+        </p>
+      </div>
+
+      {/* Significant Results */}
+      <section className="mb-16">
+        <h2 className="text-3xl font-bold text-green-700 mb-8 border-b-4 border-green-700 pb-2">
+          Significant Results (p &lt; 0.05)
+        </h2>
+
+        <div className="space-y-8">
+          {significantResults.map((result, index) => (
+            <div
+              key={index}
+              className="bg-white border rounded-xl shadow-md overflow-hidden"
+            >
+              <div className="bg-green-50 px-6 py-4 border-b">
+                <h3 className="text-2xl font-semibold text-slate-900">
+                  {result.title}
+                </h3>
+              </div>
+
+              <div className="p-6">
+                <div className="grid md:grid-cols-2 gap-4 mb-6">
+                  {result.stats.map((stat, statIndex) => (
+                    <div
+                      key={statIndex}
+                      className="bg-slate-50 p-3 rounded-lg border"
+                    >
+                      {stat}
+                    </div>
+                  ))}
+                </div>
+
+                <div className="bg-green-100 border-l-4 border-green-700 p-4 rounded">
+                  <p>
+                    <span className="font-bold">Conclusion:</span>{" "}
+                    {result.conclusion}
+                  </p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Non-Significant Results */}
+      <section className="mb-16">
+        <h2 className="text-3xl font-bold text-amber-700 mb-8 border-b-4 border-amber-700 pb-2">
+          Non-Significant Results (p ≥ 0.05)
+        </h2>
+
+        <div className="space-y-8">
+          {nonSignificantResults.map((result, index) => (
+            <div
+              key={index}
+              
