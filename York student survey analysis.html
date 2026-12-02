@@ -106,6 +106,13 @@
     .significant .conclusion { background: var(--green-soft); border-color: #18723b; }
     .nonsignificant .conclusion { background: var(--amber-soft); border-color: #9a6700; }
 
+
+    .regressions > h2 { color: var(--forest-deep); border-color: var(--forest-deep); font-size: 2rem; margin-top: 64px; }
+    .regressions h2.sub { font-size: 1.5rem; }
+    .regressions .significant h2 { color: #18723b; border-color: #18723b; }
+    .regressions .nonsignificant h2 { color: #9a6700; border-color: #9a6700; }
+    .result-img { display: block; width: 100%; height: auto; margin-bottom: 18px; border: 1px solid #e2e8e5; border-radius: 8px; }
+
     @media (max-width: 650px) {
       .stats { grid-template-columns: 1fr; }
     }
@@ -195,6 +202,183 @@
           <div class="result-body"><div class="stats"><div class="stat">Exercise 5+ Days Mean: 6.00 hours</div><div class="stat">Exercise Less Than 5 Days Mean: 5.91 hours</div><div class="stat">Difference: +0.09 hours</div><div class="stat">P-Value: 0.844</div></div><p class="conclusion"><strong>Conclusion:</strong> Exercise frequency was not significantly associated with sleep duration among students in this sample.</p></div>
         </article>
       </div>
+    </section>
+
+    <section class="regressions">
+      <h2>Regressions</h2>
+      <p>Each regression tests whether one variable (A) predicts another (B). Strength is based on r: below 0.3 is mild, 0.3 to 0.7 is moderate, and above 0.7 is strong. Regressions with p &lt; 0.05 are listed as relevant.</p>
+
+      <section class="significant">
+        <h2 class="sub">Relevant (p &lt; 0.05)</h2>
+        <div class="results">
+        <article class="result">
+          <h3>Do Students with More Coursework Hours Sleep Less?</h3>
+          <div class="result-body">
+            <img class="result-img" src="images/regressions/coursework-sleep.png" alt="Regression output: Do Students with More Coursework Hours Sleep Less?" />
+            <div class="stats">
+              <div class="stat">Correlation (r): +0.38</div>
+              <div class="stat">Slope (B): 0.0240</div>
+              <div class="stat">P-Value: 0.043</div>
+              <div class="stat">Sample Size: 29 students</div>
+              <div class="stat">Direction: Positive</div>
+              <div class="stat">Strength: Moderate</div>
+            </div>
+            <p class="stat" style="margin:0 0 18px;"><strong>Change:</strong> For every 1-hour increase in coursework, sleep increases by 0.024 hours (about 1.4 minutes).</p>
+            <p class="conclusion"><strong>Conclusion:</strong> Coursework hours and sleep have a moderate positive correlation that is statistically significant. This is the opposite of what the question predicted: students with more coursework hours slept slightly more, not less.</p>
+          </div>
+        </article>
+        <article class="result">
+          <h3>Do Students More Affected by Their Finances Spend More Hours on Coursework?</h3>
+          <div class="result-body">
+            <img class="result-img" src="images/regressions/finances-coursework.png" alt="Regression output: Do Students More Affected by Their Finances Spend More Hours on Coursework?" />
+            <div class="stats">
+              <div class="stat">Correlation (r): +0.38</div>
+              <div class="stat">Slope (B): 2.0531</div>
+              <div class="stat">P-Value: 0.039</div>
+              <div class="stat">Sample Size: 29 students</div>
+              <div class="stat">Direction: Positive</div>
+              <div class="stat">Strength: Moderate</div>
+            </div>
+            <p class="stat" style="margin:0 0 18px;"><strong>Change:</strong> For every 1-point increase in financial impact, coursework increases by 2.05 hours.</p>
+            <p class="conclusion"><strong>Conclusion:</strong> Financial impact and coursework hours have a moderate positive correlation that is statistically significant. Students more affected by their finances reported spending more time on coursework.</p>
+          </div>
+        </article>
+        <article class="result">
+          <h3>Does Mental Health Rating Change with Age?</h3>
+          <div class="result-body">
+            <img class="result-img" src="images/regressions/age-mental-health.png" alt="Regression output: Does Mental Health Rating Change with Age?" />
+            <div class="stats">
+              <div class="stat">Correlation (r): +0.38</div>
+              <div class="stat">Slope (B): 0.0799</div>
+              <div class="stat">P-Value: 0.045</div>
+              <div class="stat">Sample Size: 28 students</div>
+              <div class="stat">Direction: Positive</div>
+              <div class="stat">Strength: Moderate</div>
+            </div>
+            <p class="stat" style="margin:0 0 18px;"><strong>Change:</strong> For every 1-year increase in age, mental health rating increases by 0.08 points (0.8% of the 0–10 scale).</p>
+            <p class="conclusion"><strong>Conclusion:</strong> Age and mental health rating have a moderate positive correlation that is statistically significant. Older students tended to rate their mental health slightly higher.</p>
+          </div>
+        </article>
+        </div>
+      </section>
+
+      <section class="nonsignificant">
+        <h2 class="sub">Non-Relevant (p ≥ 0.05)</h2>
+        <div class="results">
+        <article class="result">
+          <h3>Do Students Who Sleep More Rate Their Mental Health Higher?</h3>
+          <div class="result-body">
+            <img class="result-img" src="images/regressions/sleep-mental-health.png" alt="Regression output: Do Students Who Sleep More Rate Their Mental Health Higher?" />
+            <div class="stats">
+              <div class="stat">Correlation (r): +0.06</div>
+              <div class="stat">Slope (B): 0.1089</div>
+              <div class="stat">P-Value: 0.761</div>
+              <div class="stat">Sample Size: 29 students</div>
+              <div class="stat">Direction: Positive</div>
+              <div class="stat">Strength: Mild</div>
+            </div>
+            <p class="stat" style="margin:0 0 18px;"><strong>Change:</strong> For every 1-hour increase in sleep, mental health rating increases by 0.11 points (1.1% of the 0–10 scale).</p>
+            <p class="conclusion"><strong>Conclusion:</strong> Sleep and mental health rating have a mild positive correlation, but it is not statistically significant.</p>
+          </div>
+        </article>
+        <article class="result">
+          <h3>Do Students with More Coursework Hours Rate Their Mental Health Lower?</h3>
+          <div class="result-body">
+            <img class="result-img" src="images/regressions/coursework-mental-health.png" alt="Regression output: Do Students with More Coursework Hours Rate Their Mental Health Lower?" />
+            <div class="stats">
+              <div class="stat">Correlation (r): −0.13</div>
+              <div class="stat">Slope (B): −0.0151</div>
+              <div class="stat">P-Value: 0.502</div>
+              <div class="stat">Sample Size: 29 students</div>
+              <div class="stat">Direction: Negative</div>
+              <div class="stat">Strength: Mild</div>
+            </div>
+            <p class="stat" style="margin:0 0 18px;"><strong>Change:</strong> For every 1-hour increase in coursework, mental health rating decreases by 0.015 points (0.15% of the 0–10 scale).</p>
+            <p class="conclusion"><strong>Conclusion:</strong> Coursework hours and mental health rating have a mild negative correlation, but it is not statistically significant.</p>
+          </div>
+        </article>
+        <article class="result">
+          <h3>Do Students More Affected by Their Finances Rate Their Mental Health Lower?</h3>
+          <div class="result-body">
+            <img class="result-img" src="images/regressions/finances-mental-health.png" alt="Regression output: Do Students More Affected by Their Finances Rate Their Mental Health Lower?" />
+            <div class="stats">
+              <div class="stat">Correlation (r): −0.21</div>
+              <div class="stat">Slope (B): −0.1327</div>
+              <div class="stat">P-Value: 0.266</div>
+              <div class="stat">Sample Size: 29 students</div>
+              <div class="stat">Direction: Negative</div>
+              <div class="stat">Strength: Mild</div>
+            </div>
+            <p class="stat" style="margin:0 0 18px;"><strong>Change:</strong> For every 1-point increase in financial impact, mental health rating decreases by 0.13 points (1.3% of the 0–10 scale).</p>
+            <p class="conclusion"><strong>Conclusion:</strong> Financial impact and mental health rating have a mild negative correlation, but it is not statistically significant.</p>
+          </div>
+        </article>
+        <article class="result">
+          <h3>Do Students More Affected by Their Finances Sleep Less?</h3>
+          <div class="result-body">
+            <img class="result-img" src="images/regressions/finances-sleep.png" alt="Regression output: Do Students More Affected by Their Finances Sleep Less?" />
+            <div class="stats">
+              <div class="stat">Correlation (r): −0.26</div>
+              <div class="stat">Slope (B): −0.0878</div>
+              <div class="stat">P-Value: 0.173</div>
+              <div class="stat">Sample Size: 29 students</div>
+              <div class="stat">Direction: Negative</div>
+              <div class="stat">Strength: Mild</div>
+            </div>
+            <p class="stat" style="margin:0 0 18px;"><strong>Change:</strong> For every 1-point increase in financial impact, sleep decreases by 0.088 hours (about 5 minutes).</p>
+            <p class="conclusion"><strong>Conclusion:</strong> Financial impact and sleep have a mild negative correlation, but it is not statistically significant.</p>
+          </div>
+        </article>
+        <article class="result">
+          <h3>Do Older Students Sleep More?</h3>
+          <div class="result-body">
+            <img class="result-img" src="images/regressions/age-sleep.png" alt="Regression output: Do Older Students Sleep More?" />
+            <div class="stats">
+              <div class="stat">Correlation (r): −0.07</div>
+              <div class="stat">Slope (B): −0.0078</div>
+              <div class="stat">P-Value: 0.730</div>
+              <div class="stat">Sample Size: 28 students</div>
+              <div class="stat">Direction: Negative</div>
+              <div class="stat">Strength: Mild</div>
+            </div>
+            <p class="stat" style="margin:0 0 18px;"><strong>Change:</strong> For every 1-year increase in age, sleep decreases by 0.008 hours (about 0.5 minutes).</p>
+            <p class="conclusion"><strong>Conclusion:</strong> Age and sleep have a mild negative correlation, but it is not statistically significant.</p>
+          </div>
+        </article>
+        <article class="result">
+          <h3>Do Older Students Spend More Hours on Coursework?</h3>
+          <div class="result-body">
+            <img class="result-img" src="images/regressions/age-coursework.png" alt="Regression output: Do Older Students Spend More Hours on Coursework?" />
+            <div class="stats">
+              <div class="stat">Correlation (r): +0.08</div>
+              <div class="stat">Slope (B): 0.1487</div>
+              <div class="stat">P-Value: 0.679</div>
+              <div class="stat">Sample Size: 28 students</div>
+              <div class="stat">Direction: Positive</div>
+              <div class="stat">Strength: Mild</div>
+            </div>
+            <p class="stat" style="margin:0 0 18px;"><strong>Change:</strong> For every 1-year increase in age, coursework increases by 0.15 hours.</p>
+            <p class="conclusion"><strong>Conclusion:</strong> Age and coursework hours have a mild positive correlation, but it is not statistically significant.</p>
+          </div>
+        </article>
+        <article class="result">
+          <h3>Are Older Students More Affected by Their Finances?</h3>
+          <div class="result-body">
+            <img class="result-img" src="images/regressions/age-finances.png" alt="Regression output: Are Older Students More Affected by Their Finances?" />
+            <div class="stats">
+              <div class="stat">Correlation (r): −0.02</div>
+              <div class="stat">Slope (B): −0.0058</div>
+              <div class="stat">P-Value: 0.930</div>
+              <div class="stat">Sample Size: 28 students</div>
+              <div class="stat">Direction: Negative</div>
+              <div class="stat">Strength: Mild</div>
+            </div>
+            <p class="stat" style="margin:0 0 18px;"><strong>Change:</strong> For every 1-year increase in age, financial impact decreases by 0.006 points (0.06% of the 0–10 scale).</p>
+            <p class="conclusion"><strong>Conclusion:</strong> Age and financial impact have a mild negative correlation, but it is not statistically significant.</p>
+          </div>
+        </article>
+        </div>
+      </section>
     </section>
   </main>
 </body>
