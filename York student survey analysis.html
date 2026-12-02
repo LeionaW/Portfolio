@@ -1,188 +1,201 @@
-export default function YorkStudentSurveyAnalysis() {
-  const significantResults = [
-    {
-      title: "Do York Students Sleep Less Than the Recommended 7 Hours?",
-      stats: [
-        "Sample Size: 29 students",
-        "Average Sleep: 5.95 hours",
-        "Recommended Amount: 7.00 hours",
-        "Difference: -1.05 hours",
-        "P-Value: < .001",
-      ],
-      conclusion:
-        "York College students slept significantly less than the recommended seven hours per night. The average student reported only 5.95 hours of sleep, indicating that insufficient sleep may be a common issue among students.",
-    },
-    {
-      title:
-        "Do Students Who Work Rate Their Mental Health Differently from Students Who Don't?",
-      stats: [
-        "Working Students Mean Rating: 5.20",
-        "Non-Working Students Mean Rating: 7.00",
-        "Difference: -1.80",
-        "P-Value: 0.020",
-      ],
-      conclusion:
-        "Working students reported significantly lower mental health ratings than non-working students. On average, working students rated their mental health 1.8 points lower on a 0–10 scale.",
-    },
-    {
-      title: "Do Students Who Work Sleep Less Than Students Who Don't?",
-      stats: [
-        "Working Students Mean Sleep: 5.47 hours",
-        "Non-Working Students Mean Sleep: 6.46 hours",
-        "Difference: -1.00 hour",
-        "P-Value: 0.018",
-      ],
-      conclusion:
-        "Working students slept significantly less than students who did not work. The average difference was approximately one hour of sleep per night.",
-    },
-  ];
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>York Student Survey Analysis</title>
+  <style>
+    :root {
+      --forest: #1f4d3a;
+      --forest-deep: #163b2d;
+      --white: #ffffff;
+      --green-soft: #edf8f1;
+      --amber-soft: #fff7df;
+      --text: #1f2c27;
+      --muted: #54645e;
+    }
 
-  const nonSignificantResults = [
-    {
-      title: "Are Working Students More Affected by Their Financial Situation?",
-      stats: [
-        "Working Students Mean: 6.60",
-        "Non-Working Students Mean: 5.29",
-        "Difference: +1.31",
-        "P-Value: 0.312",
-      ],
-      conclusion:
-        "Working students reported greater financial impact than non-working students, but the difference was not statistically significant.",
-    },
-    {
-      title: "Do Students Who Work Spend Less Time on Coursework?",
-      stats: [
-        "Working Students Mean Coursework Hours: 16.17",
-        "Non-Working Students Mean Coursework Hours: 17.89",
-        "Difference: -1.73 hours",
-        "P-Value: 0.805",
-      ],
-      conclusion:
-        "There was no statistically significant difference in coursework hours between working and non-working students.",
-    },
-    {
-      title: "Are Working Students Older Than Non-Working Students?",
-      stats: [
-        "Working Students Mean Age: 24.71 years",
-        "Non-Working Students Mean Age: 27.14 years",
-        "Difference: -2.43 years",
-        "P-Value: 0.540",
-      ],
-      conclusion:
-        "Age was not significantly different between working and non-working students.",
-    },
-    {
-      title:
-        "Are Students Who Exercise More or Less Affected by Their Financial Situation?",
-      stats: [
-        "Exercise 5+ Days Mean: 4.92",
-        "Exercise Less Than 5 Days Mean: 6.71",
-        "Difference: -1.79",
-        "P-Value: 0.172",
-      ],
-      conclusion:
-        "Students who exercised more frequently reported lower financial impact, but the difference was not statistically significant.",
-    },
-    {
-      title:
-        "Do Students Who Exercise Spend More or Less Time on Coursework?",
-      stats: [
-        "Exercise 5+ Days Mean Coursework Hours: 12.33",
-        "Exercise Less Than 5 Days Mean Coursework Hours: 20.29",
-        "Difference: -7.96 hours",
-        "P-Value: 0.257",
-      ],
-      conclusion:
-        "Exercise frequency was not significantly associated with the amount of time students spent on coursework.",
-    },
-    {
-      title: "Do Students Who Exercise Rate Their Mental Health Higher?",
-      stats: [
-        "Exercise 5+ Days Mean Rating: 6.00",
-        "Exercise Less Than 5 Days Mean Rating: 6.12",
-        "Difference: -0.12",
-        "P-Value: 0.887",
-      ],
-      conclusion:
-        "Mental health ratings did not differ significantly between students who exercised frequently and those who exercised less often.",
-    },
-    {
-      title: "Do Students Who Exercise Sleep More?",
-      stats: [
-        "Exercise 5+ Days Mean Sleep: 6.00 hours",
-        "Exercise Less Than 5 Days Mean Sleep: 5.91 hours",
-        "Difference: +0.09 hours",
-        "P-Value: 0.844",
-      ],
-      conclusion:
-        "Exercise frequency was not significantly associated with sleep duration among students in this sample.",
-    },
-  ];
+    * { box-sizing: border-box; }
 
-  return (
-    <main className="max-w-6xl mx-auto px-6 py-12">
-      <div className="text-center mb-12">
-        <h1 className="text-5xl font-bold text-slate-900 mb-4">
-          York Student Survey Analysis
-        </h1>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f5faf7;
+      color: var(--text);
+      line-height: 1.6;
+    }
 
-        <p className="text-lg text-slate-600 max-w-3xl mx-auto">
-          A biostatistical analysis of survey data collected from York College
-          students examining relationships among sleep, employment, exercise,
-          financial stress, coursework, age, and mental health.
-        </p>
-      </div>
+    .container {
+      width: min(92vw, 1000px);
+      margin: 0 auto;
+      padding: 48px 0 72px;
+    }
 
-      {/* Significant Results */}
-      <section className="mb-16">
-        <h2 className="text-3xl font-bold text-green-700 mb-8 border-b-4 border-green-700 pb-2">
-          Significant Results (p &lt; 0.05)
-        </h2>
+    .home-link {
+      display: inline-block;
+      margin-bottom: 24px;
+      color: var(--forest);
+      font-weight: 700;
+    }
 
-        <div className="space-y-8">
-          {significantResults.map((result, index) => (
-            <div
-              key={index}
-              className="bg-white border rounded-xl shadow-md overflow-hidden"
-            >
-              <div className="bg-green-50 px-6 py-4 border-b">
-                <h3 className="text-2xl font-semibold text-slate-900">
-                  {result.title}
-                </h3>
-              </div>
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      color: var(--forest-deep);
+      text-align: center;
+    }
 
-              <div className="p-6">
-                <div className="grid md:grid-cols-2 gap-4 mb-6">
-                  {result.stats.map((stat, statIndex) => (
-                    <div
-                      key={statIndex}
-                      className="bg-slate-50 p-3 rounded-lg border"
-                    >
-                      {stat}
-                    </div>
-                  ))}
-                </div>
+    .intro {
+      max-width: 760px;
+      margin: 0 auto 48px;
+      color: var(--muted);
+      font-size: 1.08rem;
+      text-align: center;
+    }
 
-                <div className="bg-green-100 border-l-4 border-green-700 p-4 rounded">
-                  <p>
-                    <span className="font-bold">Conclusion:</span>{" "}
-                    {result.conclusion}
-                  </p>
-                </div>
-              </div>
+    h2 {
+      margin: 40px 0 20px;
+      padding-bottom: 10px;
+      border-bottom: 4px solid;
+    }
+
+    .significant h2 { color: #18723b; border-color: #18723b; }
+    .nonsignificant h2 { color: #9a6700; border-color: #9a6700; }
+
+    .results { display: grid; gap: 22px; }
+
+    .result {
+      overflow: hidden;
+      background: var(--white);
+      border: 1px solid #dfe9e3;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(31, 77, 58, 0.08);
+    }
+
+    .result h3 {
+      margin: 0;
+      padding: 16px 20px;
+      color: var(--forest-deep);
+      background: #f2f7f4;
+      border-bottom: 1px solid #dfe9e3;
+    }
+
+    .result-body { padding: 20px; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat {
+      padding: 10px 12px;
+      background: #f8faf9;
+      border: 1px solid #e2e8e5;
+      border-radius: 8px;
+    }
+
+    .conclusion {
+      margin: 0;
+      padding: 14px 16px;
+      border-left: 4px solid;
+      border-radius: 4px;
+    }
+
+    .significant .conclusion { background: var(--green-soft); border-color: #18723b; }
+    .nonsignificant .conclusion { background: var(--amber-soft); border-color: #9a6700; }
+
+    @media (max-width: 650px) {
+      .stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="home-link" href="index.html">← Back to portfolio</a>
+
+    <h1>York Student Survey Analysis</h1>
+    <p class="intro">A biostatistical analysis of survey data collected from York College students examining relationships among sleep, employment, exercise, financial stress, coursework, age, and mental health.</p>
+
+    <section class="significant">
+      <h2>Significant Results (p &lt; 0.05)</h2>
+      <div class="results">
+        <article class="result">
+          <h3>Do York Students Sleep Less Than the Recommended 7 Hours?</h3>
+          <div class="result-body">
+            <div class="stats">
+              <div class="stat">Sample Size: 29 students</div>
+              <div class="stat">Average Sleep: 5.95 hours</div>
+              <div class="stat">Recommended Amount: 7.00 hours</div>
+              <div class="stat">Difference: -1.05 hours</div>
+              <div class="stat">P-Value: &lt; .001</div>
             </div>
-          ))}
-        </div>
-      </section>
+            <p class="conclusion"><strong>Conclusion:</strong> York College students slept significantly less than the recommended seven hours per night. The average student reported only 5.95 hours of sleep, indicating that insufficient sleep may be associated with student health and academic outcomes.</p>
+          </div>
+        </article>
 
-      {/* Non-Significant Results */}
-      <section className="mb-16">
-        <h2 className="text-3xl font-bold text-amber-700 mb-8 border-b-4 border-amber-700 pb-2">
-          Non-Significant Results (p ≥ 0.05)
-        </h2>
+        <article class="result">
+          <h3>Do Students Who Work Rate Their Mental Health Differently from Students Who Don't?</h3>
+          <div class="result-body">
+            <div class="stats">
+              <div class="stat">Working Students Mean Rating: 5.20</div>
+              <div class="stat">Non-Working Students Mean Rating: 7.00</div>
+              <div class="stat">Difference: -1.80</div>
+              <div class="stat">P-Value: 0.020</div>
+            </div>
+            <p class="conclusion"><strong>Conclusion:</strong> Working students reported significantly lower mental health ratings than non-working students. On average, working students rated their mental health 1.8 points lower on a 0–10 scale.</p>
+          </div>
+        </article>
 
-        <div className="space-y-8">
-          {nonSignificantResults.map((result, index) => (
-            <div
-              key={index}
-              
+        <article class="result">
+          <h3>Do Students Who Work Sleep Less Than Students Who Don't?</h3>
+          <div class="result-body">
+            <div class="stats">
+              <div class="stat">Working Students Mean Sleep: 5.47 hours</div>
+              <div class="stat">Non-Working Students Mean Sleep: 6.46 hours</div>
+              <div class="stat">Difference: -1.00 hour</div>
+              <div class="stat">P-Value: 0.018</div>
+            </div>
+            <p class="conclusion"><strong>Conclusion:</strong> Working students slept significantly less than students who did not work. The average difference was approximately one hour of sleep per night.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="nonsignificant">
+      <h2>Non-Significant Results (p ≥ 0.05)</h2>
+      <div class="results">
+        <article class="result">
+          <h3>Are Working Students More Affected by Their Financial Situation?</h3>
+          <div class="result-body"><div class="stats"><div class="stat">Working Students Mean: 6.60</div><div class="stat">Non-Working Students Mean: 5.29</div><div class="stat">Difference: +1.31</div><div class="stat">P-Value: 0.312</div></div><p class="conclusion"><strong>Conclusion:</strong> Working students reported greater financial impact than non-working students, but the difference was not statistically significant.</p></div>
+        </article>
+        <article class="result">
+          <h3>Do Students Who Work Spend Less Time on Coursework?</h3>
+          <div class="result-body"><div class="stats"><div class="stat">Working Students Mean: 16.17 hours</div><div class="stat">Non-Working Students Mean: 17.89 hours</div><div class="stat">Difference: -1.73 hours</div><div class="stat">P-Value: 0.805</div></div><p class="conclusion"><strong>Conclusion:</strong> There was no statistically significant difference in coursework hours between working and non-working students.</p></div>
+        </article>
+        <article class="result">
+          <h3>Are Working Students Older Than Non-Working Students?</h3>
+          <div class="result-body"><div class="stats"><div class="stat">Working Students Mean: 24.71 years</div><div class="stat">Non-Working Students Mean: 27.14 years</div><div class="stat">Difference: -2.43 years</div><div class="stat">P-Value: 0.540</div></div><p class="conclusion"><strong>Conclusion:</strong> Age was not significantly different between working and non-working students.</p></div>
+        </article>
+        <article class="result">
+          <h3>Are Students Who Exercise More or Less Affected by Their Financial Situation?</h3>
+          <div class="result-body"><div class="stats"><div class="stat">Exercise 5+ Days Mean: 4.92</div><div class="stat">Exercise Less Than 5 Days Mean: 6.71</div><div class="stat">Difference: -1.79</div><div class="stat">P-Value: 0.172</div></div><p class="conclusion"><strong>Conclusion:</strong> Students who exercised more frequently reported lower financial impact, but the difference was not statistically significant.</p></div>
+        </article>
+        <article class="result">
+          <h3>Do Students Who Exercise Spend More or Less Time on Coursework?</h3>
+          <div class="result-body"><div class="stats"><div class="stat">Exercise 5+ Days Mean: 12.33 hours</div><div class="stat">Exercise Less Than 5 Days Mean: 20.29 hours</div><div class="stat">Difference: -7.96 hours</div><div class="stat">P-Value: 0.257</div></div><p class="conclusion"><strong>Conclusion:</strong> Exercise frequency was not significantly associated with the amount of time students spent on coursework.</p></div>
+        </article>
+        <article class="result">
+          <h3>Do Students Who Exercise Rate Their Mental Health Higher?</h3>
+          <div class="result-body"><div class="stats"><div class="stat">Exercise 5+ Days Mean: 6.00</div><div class="stat">Exercise Less Than 5 Days Mean: 6.12</div><div class="stat">Difference: -0.12</div><div class="stat">P-Value: 0.887</div></div><p class="conclusion"><strong>Conclusion:</strong> Mental health ratings did not differ significantly between students who exercised frequently and those who exercised less often.</p></div>
+        </article>
+        <article class="result">
+          <h3>Do Students Who Exercise Sleep More?</h3>
+          <div class="result-body"><div class="stats"><div class="stat">Exercise 5+ Days Mean: 6.00 hours</div><div class="stat">Exercise Less Than 5 Days Mean: 5.91 hours</div><div class="stat">Difference: +0.09 hours</div><div class="stat">P-Value: 0.844</div></div><p class="conclusion"><strong>Conclusion:</strong> Exercise frequency was not significantly associated with sleep duration among students in this sample.</p></div>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
