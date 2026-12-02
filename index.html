@@ -4,184 +4,186 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Leiona Williams | Public Health Student</title>
+  <meta name="description" content="Leiona Williams, public health student at York College, CUNY, focused on community health." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --forest: #1f4d3a;
-      --forest-deep: #163b2d;
-      --mint: #bfe8d3;
-      --mint-soft: #eafaf2;
-      --white: #ffffff;
-      --light: #f5faf7;
-      --text: #1f2c27;
-      --muted: #4f5f59;
-      --shadow: 0 12px 28px rgba(31, 77, 58, 0.12);
-      --radius: 18px;
-      --max-width: 1120px;
+      --evergreen: #1d3d32;
+      --pine: #13241d;
+      --sage: #9dbba9;
+      --mist: #eef3ef;
+      --paper: #fafbf9;
+      --brass: #b08d57;
+      --muted: #55655d;
+      --rule: rgba(29, 61, 50, 0.16);
+      --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+      --max: 1120px;
     }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--light);
-      color: var(--text);
-      line-height: 1.6;
+      font-family: var(--sans);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: var(--pine);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
     }
-    a { color: inherit; text-decoration: none; }
-    img { max-width: 100%; display: block; }
-    .container { width: min(92vw, var(--max-width)); margin: 0 auto; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; border-radius: 2px; }
+
+    .container { width: min(90vw, var(--max)); margin: 0 auto; }
+
+    /* Header */
     .site-header {
-      background: var(--forest);
-      color: var(--white);
-      padding: 18px 0;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      box-shadow: 0 2px 10px rgba(22, 59, 45, 0.12);
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(250, 251, 249, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule);
     }
-    .header-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-    .brand { font-size: 1.12rem; font-weight: 700; letter-spacing: 0.04em; }
-    .nav { display: flex; gap: 22px; font-size: 0.95rem; flex-wrap: wrap; align-items: center; }
-    .nav a { color: rgba(255, 255, 255, 0.85); transition: color 0.2s ease; }
-    .nav a:hover { color: var(--white); }
-    .menu-toggle {
-      display: none;
-      background: transparent;
-      border: 1px solid rgba(255,255,255,0.35);
-      border-radius: 8px;
-      width: 44px;
-      height: 44px;
-      padding: 0;
-      cursor: pointer;
-      position: relative;
-    }
-    .menu-toggle span,
-    .menu-toggle span::before,
-    .menu-toggle span::after {
-      position: absolute;
-      left: 50%;
-      width: 22px;
-      height: 2px;
-      background: var(--white);
-      content: "";
-      transform: translateX(-50%);
-      transition: all 0.25s ease;
-      border-radius: 2px;
+    .header-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .brand { font-family: var(--serif); font-size: 1.6rem; font-weight: 600; text-decoration: none; letter-spacing: 0.01em; }
+    .nav { display: flex; gap: 36px; }
+    .nav a { text-decoration: none; font-size: 0.95rem; font-weight: 500; color: var(--muted); padding: 6px 0; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+    .nav a:hover { color: var(--evergreen); border-color: var(--brass); }
+    .menu-toggle { display: none; background: none; border: 1px solid var(--rule); border-radius: 999px; width: 44px; height: 44px; cursor: pointer; position: relative; }
+    .menu-toggle span, .menu-toggle span::before, .menu-toggle span::after {
+      position: absolute; left: 50%; width: 18px; height: 1.5px; background: var(--evergreen); content: ""; transition: all .25s ease;
     }
     .menu-toggle span { top: 50%; transform: translate(-50%, -50%); }
-    .menu-toggle span::before { top: -7px; }
-    .menu-toggle span::after { top: 7px; }
+    .menu-toggle span::before { top: -6px; transform: translateX(-50%); }
+    .menu-toggle span::after { top: 6px; transform: translateX(-50%); }
     .menu-toggle.is-open span { background: transparent; }
     .menu-toggle.is-open span::before { top: 0; transform: translateX(-50%) rotate(45deg); }
     .menu-toggle.is-open span::after { top: 0; transform: translateX(-50%) rotate(-45deg); }
-    .hero {
-      background: linear-gradient(135deg, var(--forest-deep) 0%, var(--forest) 45%, var(--mint) 100%);
-      color: var(--white);
-      padding: 72px 0 68px;
+
+    /* Hero */
+    .hero { padding: 88px 0 104px; }
+    .hero-inner { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 64px; align-items: end; }
+    .hero h1 {
+      font-family: var(--serif); font-weight: 500;
+      font-size: clamp(4rem, 11vw, 9.5rem);
+      line-height: 0.9; letter-spacing: -0.02em;
+      margin: 0 0 40px; color: var(--evergreen);
     }
-    .hero-inner { display: grid; grid-template-columns: 1.3fr 0.7fr; align-items: center; gap: 42px; }
-    .eyebrow { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.95; margin-bottom: 16px; }
-    h1 { font-size: clamp(2.4rem, 5vw, 4.1rem); line-height: 1.06; margin: 0 0 18px; font-weight: 800; letter-spacing: -0.04em; }
-    .hero-copy p { font-size: 1.08rem; margin: 0; max-width: 620px; color: rgba(255, 255, 255, 0.94); }
-    .hero-image-wrap { display: flex; justify-content: center; align-items: center; }
-    .profile-photo {
-      width: min(300px, 70vw);
-      aspect-ratio: 1;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: center 20%;
-      border: 5px solid rgba(255,255,255,0.9);
-      box-shadow: var(--shadow);
-      background: #dfeae5;
+    .hero h1 span { display: block; }
+    .hero h1 span + span { padding-left: 0.6em; font-style: italic; }
+    .hero-lede { max-width: 30ch; font-size: 1.35rem; line-height: 1.45; margin: 0 0 14px; }
+    .hero-meta { margin: 0; color: var(--muted); font-size: 0.98rem; }
+
+    .portrait { position: relative; justify-self: end; width: min(360px, 100%); }
+    .portrait::before {
+      content: ""; position: absolute; inset: 22px -22px -22px 22px;
+      border-radius: 999px 999px 0 0; background: var(--evergreen);
     }
-    main section { padding: 72px 0; }
-    section h2 { font-size: clamp(2rem, 4vw, 2.7rem); margin: 0 0 28px; color: var(--forest-deep); line-height: 1.2; letter-spacing: -0.04em; }
-    .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: start; }
-    .about-card, .skill-card, .portfolio-card, .contact-card {
-      background: var(--white);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(31, 77, 58, 0.06);
+    .portrait img {
+      position: relative; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 18%;
+      border-radius: 999px 999px 0 0; background: var(--mist);
     }
-    .about-card { padding: 28px 26px; }
-    .about-card p { margin: 0 0 18px; color: var(--text); font-size: 1.02rem; }
-    .about-card p:last-child { margin-bottom: 0; }
-    .focus-box {
-      background: linear-gradient(135deg, rgba(191, 232, 211, 0.28), rgba(31, 77, 58, 0.04));
-      border-left: 5px solid var(--forest);
-      padding: 24px 22px;
-      border-radius: 16px;
-      color: var(--forest-deep);
+
+    /* Sections */
+    main section { padding: 104px 0; }
+    .section-head { display: grid; grid-template-columns: 1fr 2fr; gap: 64px; }
+    h2 {
+      font-family: var(--serif); font-weight: 500; font-size: clamp(2.4rem, 4.5vw, 3.4rem);
+      line-height: 1.05; margin: 0; color: var(--evergreen);
     }
-    .focus-box h3 { margin: 0 0 10px; font-size: 1.2rem; }
-    .focus-box p { margin: 0; color: var(--forest-deep); font-weight: 600; }
-    .skills-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-    .skill-card { padding: 26px 20px; text-align: center; background: linear-gradient(180deg, #ffffff 0%, #f6faf8 100%); }
-    .skill-icon {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      margin: 0 auto 16px;
-      background: linear-gradient(135deg, var(--forest), var(--mint));
-      color: var(--white);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      font-weight: 700;
+
+    /* About */
+    .about { border-top: 1px solid var(--rule); }
+    .about-body p { margin: 0 0 20px; max-width: 62ch; }
+    .goal {
+      margin: 56px 0 0; padding: 40px 0 0; border-top: 1px solid var(--rule);
+      font-family: var(--serif); font-style: italic; font-weight: 500;
+      font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.25; color: var(--evergreen); max-width: 32ch;
     }
-    .skill-card h3 { margin: 0 0 10px; font-size: 1.2rem; color: var(--forest-deep); }
-    .skill-card p { margin: 0; color: var(--muted); font-size: 0.98rem; }
-    .portfolio-section {
-      background: linear-gradient(180deg, rgba(191, 232, 211, 0.18), rgba(31, 77, 58, 0.02));
-      border-top: 1px solid rgba(31, 77, 58, 0.05);
-      border-bottom: 1px solid rgba(31, 77, 58, 0.05);
+    .focus { margin-top: 32px; display: flex; gap: 24px; align-items: baseline; flex-wrap: wrap; }
+    .focus dt { color: var(--muted); font-size: 0.95rem; }
+    .focus dd { margin: 0; font-weight: 600; }
+
+    /* Skills */
+    .skills { background: var(--mist); }
+    .skills-list { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 56px; }
+    .skill { padding: 8px 40px 8px 0; }
+    .skill + .skill { padding-left: 40px; border-left: 1px solid var(--rule); }
+    .skill h3 { font-family: var(--serif); font-weight: 600; font-size: 1.9rem; margin: 0 0 10px; color: var(--evergreen); }
+    .skill p { margin: 0; color: var(--muted); max-width: 30ch; }
+
+    /* Projects */
+    .projects { background: var(--evergreen); color: var(--paper); }
+    .projects h2 { color: var(--paper); }
+    .projects .course { margin: 18px 0 0; color: var(--sage); max-width: 34ch; }
+    .project-list { list-style: none; margin: 64px 0 0; padding: 0; border-top: 1px solid rgba(250, 251, 249, 0.2); }
+    .project-list li { border-bottom: 1px solid rgba(250, 251, 249, 0.2); }
+    .project-list a {
+      display: grid; grid-template-columns: 1fr 2fr auto; gap: 32px; align-items: baseline;
+      padding: 30px 0; text-decoration: none;
     }
-    .portfolio-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-    .portfolio-card { padding: 24px 20px; min-height: 200px; display: flex; flex-direction: column; justify-content: center; background: var(--white); }
-    .portfolio-card .card-tag { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--forest); font-weight: 700; margin-bottom: 12px; }
-    .portfolio-card h3 { font-size: 1.3rem; color: var(--forest-deep); margin: 0 0 12px; }
-    .portfolio-card p { margin: 0; font-size: 1.08rem; color: var(--muted); font-weight: 600; }
-    .contact { padding-bottom: 90px; }
-    .contact-card { padding: 28px 24px; background: linear-gradient(135deg, var(--forest-deep), var(--forest)); color: var(--white); }
-    .contact-card p { margin: 0; font-size: 1.05rem; line-height: 1.8; }
-    .contact-card a { color: var(--mint-soft); font-weight: 700; }
-    .contact-card strong { color: var(--white); }
+    .project-method { color: var(--sage); font-size: 0.95rem; }
+    .project-title { font-family: var(--serif); font-size: clamp(1.6rem, 2.6vw, 2.1rem); line-height: 1.2; font-weight: 500; }
+    .project-view { font-size: 0.95rem; font-weight: 500; padding-bottom: 2px; border-bottom: 1px solid var(--brass); }
+    .project-list a:hover .project-title { color: #e4d3b4; }
+
+    /* Contact */
+    .contact-mail {
+      display: inline-block; margin-top: 8px;
+      font-family: var(--serif); font-size: clamp(1.8rem, 4.4vw, 3.2rem); font-weight: 500;
+      color: var(--evergreen); text-decoration: none; border-bottom: 1px solid var(--brass); line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+    .contact-mail:hover { color: var(--brass); }
+    .contact p { margin: 0 0 12px; color: var(--muted); }
+
+    footer { border-top: 1px solid var(--rule); padding: 32px 0 40px; color: var(--muted); font-size: 0.9rem; }
+
+    /* One page-load moment */
+    @media (prefers-reduced-motion: no-preference) {
+      .hero h1 span, .hero-lede, .hero-meta, .portrait { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+      .hero h1 span + span { animation-delay: .08s; }
+      .hero-lede { animation-delay: .18s; }
+      .hero-meta { animation-delay: .24s; }
+      .portrait { animation-delay: .12s; }
+      @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    }
+
     @media (max-width: 860px) {
-      .hero-inner, .about-grid, .skills-grid, .portfolio-grid { grid-template-columns: 1fr; }
-      .hero { padding-top: 52px; }
       .menu-toggle { display: block; }
-      .nav { display: none; width: 100%; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 12px; }
+      .nav {
+        display: none; position: absolute; top: 72px; left: 0; right: 0;
+        flex-direction: column; gap: 0; background: var(--paper); border-bottom: 1px solid var(--rule); padding: 8px 5vw 20px;
+      }
       .nav.is-open { display: flex; }
-      .header-inner { flex-wrap: wrap; }
-      .nav a { width: 100%; }
-    }
-    @media (max-width: 520px) {
-      .header-inner { flex-direction: row; align-items: center; }
-      .nav { width: 100%; }
-      .hero-copy p { font-size: 1rem; }
-      .profile-photo { width: min(220px, 72vw); }
-      .portfolio-card { min-height: 160px; }
+      .nav a { padding: 12px 0; font-size: 1.05rem; }
+      .hero { padding: 48px 0 72px; }
+      .hero-inner, .section-head { grid-template-columns: 1fr; gap: 40px; }
+      .portrait { justify-self: start; width: min(300px, 78vw); }
+      main section { padding: 72px 0; }
+      .skills-list { grid-template-columns: 1fr; margin-top: 32px; }
+      .skill, .skill + .skill { padding: 24px 0; border-left: 0; }
+      .skill + .skill { border-top: 1px solid var(--rule); }
+      .project-list { margin-top: 40px; }
+      .project-list a { grid-template-columns: 1fr; gap: 6px; padding: 24px 0; }
+      .project-view { justify-self: start; margin-top: 8px; }
+      .contact-mail { font-size: clamp(1.3rem, 6.4vw, 1.8rem); overflow-wrap: normal; }
     }
   </style>
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <div class="brand">Leiona Williams</div>
-      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
-        <span></span>
-      </button>
+      <a class="brand" href="index.html">Leiona Williams</a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
       <nav class="nav" aria-label="Main navigation">
-        <a href="index.html">Home</a>
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
-        <a href="#portfolio">Portfolio</a>
-        <a href="York%20student%20survey%20analysis.html">York Student Survey</a>
-        <a href="cross-sectional.html">Cross-sectional</a>
-        <a href="regression.html">Regression</a>
-        <a href="ttest.html">T-Test</a>
+        <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -189,98 +191,107 @@
 
   <section class="hero">
     <div class="container hero-inner">
-      <div class="hero-copy">
-        <div class="eyebrow">Public Health Student</div>
-        <h1>Leiona Williams</h1>
-        <p>Public health student focused on community health.</p>
+      <div>
+        <h1><span>Leiona</span><span>Williams</span></h1>
+        <p class="hero-lede">Public health student focused on community health.</p>
+        <p class="hero-meta">York College, CUNY</p>
       </div>
-      <div class="hero-image-wrap">
-        <img class="profile-photo" src="repo%20picture.jpg" alt="Leiona Williams" />
+      <div class="portrait">
+        <img src="repo%20picture.jpg" alt="Portrait of Leiona Williams" />
       </div>
     </div>
   </section>
 
   <main>
-    <section id="about">
-      <div class="container">
+    <section class="about" id="about">
+      <div class="container section-head">
         <h2>About me</h2>
-        <div class="about-grid">
-          <div class="about-card">
-            <p>I chose public health because I want to help communities stay healthier and improve access to care.</p>
-            <p>I care most about diabetes and women's health. I lost both of my parents to diabetes, and I want to make women's health a greater priority.</p>
-            <p>I would like to be a hospital administrator and one day open a woman's clinic in Queens, NY.</p>
-          </div>
-          <div class="focus-box">
-            <h3>Career focus</h3>
-            <p>Public health education and community outreach</p>
-          </div>
+        <div class="about-body">
+          <p>I chose public health because I want to help communities stay healthier and improve access to care.</p>
+          <p>I care most about diabetes and women's health. I lost both of my parents to diabetes, and I want to make women's health a greater priority.</p>
+          <p class="goal">I would like to be a hospital administrator and one day open a women's clinic in Queens, NY.</p>
+          <dl class="focus">
+            <dt>Career focus</dt>
+            <dd>Public health education and community outreach</dd>
+          </dl>
         </div>
       </div>
     </section>
 
-    <section id="skills">
+    <section class="skills" id="skills">
       <div class="container">
         <h2>Skills</h2>
-        <div class="skills-grid">
-          <div class="skill-card"><div class="skill-icon">E</div><h3>Empathy</h3><p>Listening with compassion and understanding people’s needs.</p></div>
-          <div class="skill-card"><div class="skill-icon">C</div><h3>Communication</h3><p>Sharing information clearly and effectively with others.</p></div>
-          <div class="skill-card"><div class="skill-icon">T</div><h3>Teamwork</h3><p>Collaborating well with others to support common goals.</p></div>
+        <div class="skills-list">
+          <div class="skill"><h3>Empathy</h3><p>Listening with compassion and understanding people’s needs.</p></div>
+          <div class="skill"><h3>Communication</h3><p>Sharing information clearly and effectively with others.</p></div>
+          <div class="skill"><h3>Teamwork</h3><p>Collaborating well with others to support common goals.</p></div>
         </div>
       </div>
     </section>
 
-    <section class="portfolio-section" id="portfolio">
+    <section class="projects" id="projects">
       <div class="container">
-        <h2>PH 320 Portfolio — Applied Biostatistics in Public Health, York College CUNY</h2>
-        <div class="portfolio-grid">
-          <article class="portfolio-card">
-            <div class="card-tag">Regression</div>
-            <h3><a href="regression.html">Smoking and Mental Distress in NYC ZIP Codes</a></h3>
-            <p>View regression findings.</p>
-          </article>
-          <article class="portfolio-card">
-            <div class="card-tag">T-Test</div>
-            <h3><a href="ttest.html">Does Your Writing Hand Beat Your Other Hand?</a></h3>
-            <p>View the t-test results and findings.</p>
-          </article>
-          <article class="portfolio-card">
-            <div class="card-tag">York Student Survey</div>
-            <h3><a href="York%20student%20survey%20analysis.html">York Student Survey Analysis</a></h3>
-            <p>View the survey analysis and results.</p>
-          </article>
+        <div class="section-head">
+          <h2>Projects</h2>
+          <p class="course">Coursework from PH 320, Applied Biostatistics in Public Health, at York College, CUNY.</p>
         </div>
+        <ul class="project-list">
+          <li><a href="York%20student%20survey%20analysis.html">
+            <span class="project-method">Survey analysis</span>
+            <span class="project-title">York Student Survey Analysis</span>
+            <span class="project-view">View project</span>
+          </a></li>
+          <li><a href="regression.html">
+            <span class="project-method">Regression</span>
+            <span class="project-title">Smoking and Mental Distress in NYC ZIP Codes</span>
+            <span class="project-view">View project</span>
+          </a></li>
+          <li><a href="ttest.html">
+            <span class="project-method">T-test</span>
+            <span class="project-title">Does Your Writing Hand Beat Your Other Hand?</span>
+            <span class="project-view">View project</span>
+          </a></li>
+          <li><a href="cross-sectional.html">
+            <span class="project-method">Study design</span>
+            <span class="project-title">This Study Uses a Repeated Cross-Sectional Design</span>
+            <span class="project-view">View project</span>
+          </a></li>
+        </ul>
       </div>
     </section>
 
     <section class="contact" id="contact">
-      <div class="container">
+      <div class="container section-head">
         <h2>Contact</h2>
-        <div class="contact-card">
-          <p><strong>Email:</strong> <a href="mailto:leiona.williams@york.cuny.edu">leiona.williams@york.cuny.edu</a></p>
+        <div>
+          <p>Email me at</p>
+          <a class="contact-mail" href="mailto:leiona.williams@york.cuny.edu">leiona.williams@york.cuny.edu</a>
         </div>
       </div>
     </section>
   </main>
 
+  <footer>
+    <div class="container">Leiona Williams, York College, CUNY</div>
+  </footer>
+
   <script>
     const toggle = document.querySelector('.menu-toggle');
     const nav = document.querySelector('.nav');
-
-    if (toggle && nav) {
-      toggle.addEventListener('click', function () {
-        const isOpen = nav.classList.toggle('is-open');
-        toggle.classList.toggle('is-open', isOpen);
-        toggle.setAttribute('aria-expanded', String(isOpen));
+    toggle.addEventListener('click', function () {
+      const isOpen = nav.classList.toggle('is-open');
+      toggle.classList.toggle('is-open', isOpen);
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+    });
+    nav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        nav.classList.remove('is-open');
+        toggle.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open menu');
       });
-
-      nav.querySelectorAll('a').forEach(function (link) {
-        link.addEventListener('click', function () {
-          nav.classList.remove('is-open');
-          toggle.classList.remove('is-open');
-          toggle.setAttribute('aria-expanded', 'false');
-        });
-      });
-    }
+    });
   </script>
 </body>
 </html>
