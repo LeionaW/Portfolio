@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My LinkedIn Posts | Leiona Williams</title>
+  <meta name="description" content="Two LinkedIn posts by Leiona Williams for PH 320, Applied Biostatistics in Public Health." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --evergreen: #1d3d32;
+      --pine: #13241d;
+      --mist: #eef3ef;
+      --paper: #fafbf9;
+      --brass: #b08d57;
+      --muted: #55655d;
+      --rule: rgba(29, 61, 50, 0.16);
+      --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--sans); font-size: 1.0625rem; line-height: 1.7; color: var(--pine); background: var(--paper); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; border-radius: 2px; }
+    .wrap { width: min(90vw, 720px); margin: 0 auto; }
+    .site-header { border-bottom: 1px solid var(--rule); }
+    .header-inner { width: min(90vw, 1120px); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .brand { font-family: var(--serif); font-size: 1.6rem; font-weight: 600; text-decoration: none; }
+    .back { text-decoration: none; font-size: 0.95rem; font-weight: 500; color: var(--muted); border-bottom: 1px solid var(--brass); }
+    .back:hover { color: var(--evergreen); }
+    .intro { padding: 72px 0 24px; }
+    .kicker { margin: 0 0 12px; color: var(--muted); font-size: 0.95rem; }
+    h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(2.4rem, 6vw, 3.6rem); line-height: 1.05; margin: 0; color: var(--evergreen); }
+    h2 { font-family: var(--serif); font-weight: 600; font-size: 1.9rem; line-height: 1.15; margin: 48px 0 16px; color: var(--evergreen); }
+    .post { background: #fff; border: 1px solid var(--rule); border-radius: 6px; padding: 12px; }
+    .post iframe { display: block; width: 100%; height: 720px; border: 0; }
+    .post-link { display: inline-block; margin-top: 12px; text-decoration: none; font-size: 0.95rem; font-weight: 500; color: var(--muted); border-bottom: 1px solid var(--brass); }
+    .post-link:hover { color: var(--evergreen); }
+    footer { margin-top: 80px; border-top: 1px solid var(--rule); padding: 32px 0 40px; color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">Leiona Williams</a>
+      <a class="back" href="index.html#projects">Back to projects</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <p class="kicker">PH 320 · LinkedIn</p>
+      <h1>My LinkedIn Posts</h1>
+    </section>
+
+    <h2>Post 1</h2>
+    <div class="post">
+      <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7536471370730283009" title="LinkedIn post 1 by Leiona Williams" allowfullscreen loading="lazy"></iframe>
+    </div>
+    <a class="post-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7536471370730283009/" target="_blank" rel="noopener">View this post on LinkedIn</a>
+
+    <h2>Post 2</h2>
+    <div class="post">
+      <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7536586456241262595" title="LinkedIn post 2 by Leiona Williams" allowfullscreen loading="lazy"></iframe>
+    </div>
+    <a class="post-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7536586456241262595/" target="_blank" rel="noopener">View this post on LinkedIn</a>
+
+    <footer>Leiona Williams, York College, CUNY · <a href="index.html">Home</a></footer>
+  </main>
+</body>
+</html>
